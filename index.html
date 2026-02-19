@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestie Magic ✨</title>
+    <!-- Cute & Elegant Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            /* Soft Pink & Purple Gradient Background */
+            background: linear-gradient(120deg, #fccb90 0%, #d57eeb 100%);
+            color: #555;
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Floating Background Hearts */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 2rem;
+            animation: floatBg 6s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes floatBg {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .app-container {
+            width: 90%;
+            max-width: 320px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Phase 1: The Cute Button */
+        .magic-btn {
+            background: white;
+            color: #d57eeb;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            border-radius: 50px; /* Fully rounded */
+            cursor: pointer;
+            font-family: 'Pacifico', cursive; /* Handwritten style font */
+            box-shadow: 0 10px 25px rgba(213, 126, 235, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .magic-btn:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 15px 30px rgba(213, 126, 235, 0.6);
+        }
+
+        .magic-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Phase 2: The Cute Scanner */
+        .scanner-interface {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heart-box {
+            width: 140px;
+            height: 140px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            border-radius: 50%; /* Circle Shape */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            position: relative;
+            border: 4px solid white;
+        }
+
+        .heart-icon {
+            font-size: 3.5rem;
+            color: #ff6b81;
+        }
+
+        /* Pink Scanning Line */
+        .scan-line {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 6px;
+            background: #ff6b81;
+            border-radius: 10px;
+            box-shadow: 0 0 15px #ff6b81;
+            animation: scanCute 1.5s infinite ease-in-out;
+            opacity: 0.8;
+        }
+
+        @keyframes scanCute {
+            0% { top: 10%; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { top: 90%; opacity: 0; }
+        }
+
+        .loading-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            min-height: 30px;
+            margin-top: 15px;
+        }
+
+        /* Phase 3: The Result Card */
+        .result-card {
+            display: none;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            animation: popUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid white;
+        }
+
+        .bestie-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            background: -webkit-linear-gradient(#ff6b81, #d57eeb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .message-lines {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .emoji-sparkle {
+            font-size: 1.2rem;
+            vertical-align: middle;
+        }
+
+        .again-btn {
+            background: #ff6b81;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .again-btn:hover {
+            background: #ff4757;
+        }
+
+        @keyframes popUp {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Background Decorations -->
+    <div class="bg-heart" style="top: 10%; left: 10%;">❤️</div>
+    <div class="bg-heart" style="top: 20%; right: 15%;">✨</div>
+    <div class="bg-heart" style="bottom: 15%; left: 20%;">💖</div>
+    <div class="bg-heart" style="bottom: 30%; right: 10%;">🌸</div>
+
+    <div class="app-container">
+        
+        <!-- Step 1: Start Button -->
+        <button id="startBtn" class="magic-btn" onclick="startMagic()">
+            Tap Me! ✨
+        </button>
+
+        <!-- Step 2: Magic Scanner -->
+        <div id="scanner" class="scanner-interface">
+            <div class="heart-box">
+                <i class="fas fa-heart heart-icon"></i>
+                <div class="scan-line"></div>
+            </div>
+            <div id="statusText" class="loading-text">Loading Magic...</div>
+        </div>
+
+        <!-- Step 3: Final Message (Updated with Option 3) -->
+        <div id="result" class="result-card">
+            <h2 class="bestie-title">Hey Bestie!</h2>
+            
+            <div class="message-lines">
+                "Chahe kitna bhi lad jayein,<br>
+                humari jodi hai <strong>'Hit Machine'</strong>.<br><br>
+                Tu meri pagalpan ko handle karti hai,<br>
+                Aur main teri nakhron ko.<br><br>
+                Thank you mujhe itna special<br>
+                mehsus karne ke liye!<br>
+                Bestie, you rock! 🚀"
+            </div>
+
+            <button class="again-btn" onclick="resetApp()">
+                <i class="fas fa-redo"></i> See Again
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        function startMagic() {
+            // Hide Button
+            document.getElementById('startBtn').style.display = 'none';
+            
+            // Show Scanner
+            const scanner = document.getElementById('scanner');
+            const statusText = document.getElementById('statusText');
+            
+            scanner.style.display = 'flex';
+            
+            // Cute Status Steps
+            const steps = [
+                { text: "Checking Cuteness... 🥰", time: 0 },
+                { text: "Measuring Smiles... 😄", time: 1000 },
+                { text: "Unlocking Friendship... 🔓", time: 2000 },
+                { text: "Almost There! ✨", time: 2800 }
+            ];
+
+            steps.forEach(step => {
+                setTimeout(() => {
+                    statusText.innerText = step.text;
+                }, step.time);
+            });
+
+            // Show Result
+            setTimeout(() => {
+                scanner.style.display = 'none';
+                document.getElementById('result').style.display = 'block';
+            }, 3500);
+        }
+
+        function resetApp() {
+            // Reset everything
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('startBtn').style.display = 'inline-block';
+        }
+    </script>
+</body>
+</html>
